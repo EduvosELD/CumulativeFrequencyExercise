@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>NFDTables</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/introjs.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <section class="py-4">
+        <div class="container" style="transform:translateY(-41px) scale(0.88);padding-top:26px;">
+            <div class="text-white bg-primary border rounded border-0 border-primary d-flex flex-column justify-content-between flex-lg-row p-4" style="transform: scale(0.64);font-size: 46px;">
+                <h2 class="fw-bold mb-2" style="text-align: center;width: auto;height: auto;margin: auto;font-size: 51px;">Cumulative Frequency Exercise</h2>
+            </div>
+        </div>
+        <div class="container" style="margin-top: -35px;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumulative Frequency Distribution Exercise</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+        p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            text-align: center;
+            max-width: 900px;
+            align-items: center;
+            margin: auto;
+        }
+
+        /* Two-Column Layout Wrapper */
+        .exercise-layout {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            gap: 30px;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        /* Left Side: Sticky Calculator Column */
+        .sidebar {
+            width: 500px;
+            position: -webkit-sticky;
+            position: sticky;
+            margin-top: 50px;
+            margin-right: 50px;
+            top: 50px; /* Keeps it floating 50px from top as you scroll */
+            z-index: 5;
+        }
+
+       
+
+        /* Calculator Styles */
+        .calculator {
+            background: #2c3e50;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        #calc-display {
+            width: 100%;
+            height: 50px;
+            background: #34495e;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1.4rem;
+            text-align: right;
+            padding: 5px 10px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        /* Perfectly Balanced 4-Column Grid Layout */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            font-size: 1.2rem;
+            background: #ecf0f1;
+            color: #2c3e50;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.1s;
+            font-weight: bold;
+        }
+
+        .calc-btn:hover {
+            background: #bdc3c7;
+        }
+
+        .calc-btn.operator {
+            background: #3498db;
+            color: white;
+        }
+
+        .calc-btn.operator:hover {
+            background: #2980b9;
+        }
+
+        .calc-btn.clear {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .calc-btn.clear:hover {
+            background: #c0392b;
+        }
+
+        .calc-btn.equal {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .calc-btn.equal:hover {
+            background: #27ae60;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Wrapper to place input and correction badge inline nicely */
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        input[type="number"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        /* Feedback States */
+        input.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        input.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        /* Correction text decoration style */
+        .correction-mark {
+            color: #2980b9;
+            font-weight: bold;
+            font-size: 0.9rem;
+            background: #ebf5fb;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px dashed #3498db;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        #submit-btn {
+            background-color: #2ecc71;
+            color: white;
+            flex-grow: 1;
+        }
+
+        #submit-btn:hover {
+            background-color: #27ae60;
+        }
+
+        #restart-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        #restart-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Overlay screens */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: popUp 0.3s ease-out;
+            max-width: 400px;
+            width: 80%;
+        }
+
+        .modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        #victory-modal h2 { color: #27ae60; }
+        #failure-modal h2 { color: #c0392b; }
+
+        .modal-content button {
+            margin-top: 20px;
+            background-color: #3498db;
+            color: white;
+        }
+        
+        #failure-modal button {
+            background-color: #7f8c8d;
+        }
+        #failure-modal button:hover {
+            background-color: #616a6b;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-5px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+  
+    <p>Fill in the <b>Cumulative Frequency</b> column based on the random frequencies provided below. Feel free to use the calculator on the left if required. Click submit when finished.</p>
+    <br>  
+    <br>
+    <div class="exercise-layout">
+        
+        <div class="sidebar">
+            <div class="calculator">
+                <input type="text" id="calc-display" placeholder="0">
+                <div class="calc-grid">
+                    <button type="button" class="calc-btn clear" onclick="clearCalc()">C</button>
+                    <button type="button" class="calc-btn operator" onclick="pressCalc('/')">/</button>
+                    <button type="button" class="calc-btn operator" onclick="pressCalc('*')">*</button>
+                    <button type="button" class="calc-btn operator" onclick="pressCalc('-')">-</button>
+                    
+                    <button type="button" class="calc-btn" onclick="pressCalc('7')">7</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('8')">8</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('9')">9</button>
+                    <button type="button" class="calc-btn operator" onclick="pressCalc('+')">+</button>
+                    
+                    <button type="button" class="calc-btn" onclick="pressCalc('4')">4</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('5')">5</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('6')">6</button>
+                    <button type="button" class="calc-btn" style="visibility: hidden;">&nbsp;</button>
+                    
+                    <button type="button" class="calc-btn" onclick="pressCalc('1')">1</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('2')">2</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('3')">3</button>
+                    <button type="button" class="calc-btn equal" style="grid-row: span 2; height: 100%;" onclick="solveCalc()">=</button>
+
+                    <button type="button" class="calc-btn" style="grid-column: span 2;" onclick="pressCalc('0')">0</button>
+                    <button type="button" class="calc-btn" onclick="pressCalc('.')">.</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <form id="exercise-form" onsubmit="event.preventDefault();">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class Interval</th>
+                            <th>Frequency</th>
+                            <th>Cumulative Frequency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        </tbody>
+                </table>
+
+                <div class="actions">
+                    <button type="button" id="submit-btn" onclick="checkAnswers()">Submit Answers</button>
+                    <button type="button" id="restart-btn" onclick="initExercise()">Restart</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="victory-modal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Congratulations!</h2>
+            <p>All 15 cumulative frequencies are perfectly calculated. you can close this page and return to the course page or click try again to give the exercise another try</p>
+            <button onclick="closeModalAndRestart()">Try Again</button>
+        </div>
+    </div>
+
+    <div id="failure-modal" class="modal">
+        <div class="modal-content">
+            <h2>❌ Review Required</h2>
+            <p>Some values are incorrect. Restart the experience and try again.</p>
+            <button onclick="closeFailureModal()">Close & Review</button>
+        </div>
+    </div>
+
+    <audio id="audio-victory" src="audio/victory.mp3" preload="auto"></audio>
+    <audio id="audio-failure" src="audio/failure.mp3" preload="auto"></audio>
+
+    <script>
+        let correctAnswers = [];
+        const totalRows = 15;
+
+        // Calculator Functional Logic
+        const calcDisplay = document.getElementById('calc-display');
+        
+        function pressCalc(value) {
+            calcDisplay.value += value;
+        }
+
+        function clearCalc() {
+            calcDisplay.value = '';
+        }
+
+        function solveCalc() {
+            try {
+                if(calcDisplay.value) {
+                    let expression = calcDisplay.value.replace(/x/g, '*');
+                    calcDisplay.value = Function(`"use strict"; return (${expression})`)();
+                }
+            } catch (error) {
+                calcDisplay.value = 'Error';
+            }
+        }
+
+        // Global Keyboard Event Listener for Calculator Inputs
+        document.addEventListener('keydown', function(event) {
+            if (document.activeElement.classList.contains('cf-input')) {
+                if (event.key === 'Enter') {
+                    solveCalc();
+                }
+                return; 
+            }
+
+            const allowedKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', '*', '/'];
+            
+            if (allowedKeys.includes(event.key)) {
+                event.preventDefault();
+                pressCalc(event.key);
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                solveCalc();
+            } else if (event.key === 'Escape' || event.key.toLowerCase() === 'c') {
+                event.preventDefault();
+                clearCalc();
+            } else if (event.key === 'Backspace') {
+                event.preventDefault();
+                calcDisplay.value = calcDisplay.value.slice(0, -1);
+            }
+        });
+
+        // Main Exercise Workflow Execution Setup
+        function initExercise() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = ''; 
+            correctAnswers = [];  
+            clearCalc();
+            
+            let runningTotal = 0;
+            let currentClassStart = 10;
+            const classIntervalWidth = 5;
+
+            for (let i = 0; i < totalRows; i++) {
+                let frequency = Math.floor(Math.random() * 15) + 1;
+                runningTotal += frequency;
+                correctAnswers.push(runningTotal);
+
+                let classRange = `${currentClassStart} - ${currentClassStart + classIntervalWidth - 1}`;
+                currentClassStart += classIntervalWidth;
+
+                let row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${classRange}</td>
+                    <td>${frequency}</td>
+                    <td>
+                        <div class="input-wrapper" id="container-${i}">
+                            <input type="number" class="cf-input" id="row-${i}" min="0" required>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+
+            document.getElementById('submit-btn').disabled = false;
+            document.getElementById('submit-btn').style.opacity = '1';
+            document.getElementById('victory-modal').style.display = 'none';
+            document.getElementById('failure-modal').style.display = 'none';
+        }
+
+        function checkAnswers() {
+            const inputs = document.querySelectorAll('.cf-input');
+            let allCorrect = true;
+            let missingValue = false;
+
+            inputs.forEach(input => {
+                if (input.value === '') { missingValue = true; }
+            });
+
+            if (missingValue) {
+                alert('Please fill out all 15 fields before submitting.');
+                return;
+            }
+
+            inputs.forEach((input, index) => {
+                let studentAnswer = parseInt(input.value, 10);
+                
+                if (studentAnswer === correctAnswers[index]) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                } else {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                    allCorrect = false;
+
+                    // Appends visual answer correction mark beside text cell field box container wrapper frame
+                    let wrapper = document.getElementById(`container-${index}`);
+                    let correctionLabel = document.createElement('span');
+                    correctionLabel.className = 'correction-mark';
+                    correctionLabel.innerText = `Correct: ${correctAnswers[index]}`;
+                    wrapper.appendChild(correctionLabel);
+                }
+                input.disabled = true; 
+            });
+
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').style.opacity = '0.5';
+
+            if (allCorrect) {
+                document.getElementById('audio-victory').play().catch(e => console.log("Audio block context caught"));
+                document.getElementById('victory-modal').style.display = 'flex';
+            } else {
+                document.getElementById('audio-failure').play().catch(e => console.log("Audio block context caught"));
+                document.getElementById('failure-modal').style.display = 'flex';
+            }
+        }
+
+        function closeFailureModal() {
+            document.getElementById('failure-modal').style.display = 'none';
+        }
+
+        function closeModalAndRestart() {
+            document.getElementById('victory-modal').style.display = 'none';
+            initExercise();
+        }
+
+        window.onload = initExercise;
+    </script>
+</body>
+</html></div>
+    </section><img class="img-fluid fixed-corner" width="287" height="112" src="assets/img/corner%20graphic.png" style="transform:translateX(61px) translateY(42px) scale(0.74);">
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+</body>
+
+</html>
